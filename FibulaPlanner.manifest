@@ -1,0 +1,13 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "addin",
+    "id": "cf773f4a-c435-4a59-8727-6bf5bd96695b",
+    "author": "Iago Andreu",
+    "description": {
+        "": "Fibula free flap for mandible reconstruction: live planning of segments, cut planes and saw kerf, with every fragment shown in the leg and at the jaw in the same colour."
+    },
+    "version": "0.1.0",
+    "runOnStartup": true,
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

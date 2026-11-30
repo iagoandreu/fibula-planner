@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# dev bridge: opt-in marker and its job traffic, plus captures and logs
+devbridge.on
+devjobs/
+*.log
+capture*.png
+
+# local interpreter choice and exported plans
+python_path.txt
+work/
