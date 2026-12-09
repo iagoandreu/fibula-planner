@@ -36,6 +36,10 @@ ATTR = 'FibulaPlanner'
 CM = 10.0
 MM = 0.1
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
+# Fusion's embedded Python sets PYTHONHOME/PYTHONPATH; an external interpreter
+# inheriting them dies at startup (macOS), so launch it without them.
+EXT_ENV = {k: v for k, v in os.environ.items()
+           if not (k.startswith('PYTHON') or k == '__PYVENV_LAUNCHER__')}
 
 CMD_PLAN = 'FibulaPlanner_Plan'
 CMD_NAMES = {CMD_PLAN: 'Fibula Flap Plan'}
@@ -102,7 +106,7 @@ def find_python():
     for c in cands:
         try:
             r = subprocess.run(c + ['-c', 'import numpy, scipy, trimesh, manifold3d, shapely'],
-                               capture_output=True, timeout=90, creationflags=NO_WINDOW)
+                               capture_output=True, timeout=90, creationflags=NO_WINDOW, env=EXT_ENV)
             if r.returncode == 0:
                 return c
         except Exception:
@@ -124,7 +128,7 @@ class Server:
     def __init__(self):
         self.proc = subprocess.Popen(python_cmd() + [ENGINE, '--serve'],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                     stderr=subprocess.DEVNULL, creationflags=NO_WINDOW,
+                                     stderr=subprocess.DEVNULL, creationflags=NO_WINDOW, env=EXT_ENV,
                                      text=True, bufsize=1)
         self.case_key = None
         self.mtime = os.path.getmtime(ENGINE)
